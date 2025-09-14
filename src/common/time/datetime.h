@@ -430,5 +430,21 @@ public:
 
   static string unique();
 };
+bool check_date(int y, int m, int d)
+{
+    static int mon[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    bool leap = (y%400==0 || (y%100!=0 && y%4==0));
+    
+    if (y < 0 || m < 1 || m > 12 || d < 1) {
+        return false;
+    }
+    
+    if (m == 2 && leap) {
+        return d <= 29;
+    } else {
+        return d <= mon[m];
+    }
+}
+
 
 }  // namespace common
