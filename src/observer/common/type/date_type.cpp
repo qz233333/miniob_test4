@@ -24,14 +24,14 @@ int DateType::compare(const Value &left, const Value &right) const
 RC DateType::to_string(const Value &val, std::string &result) const
 {
     // yyyymmdd 格式转换
-    std::stringstream ss;
-    int date_value = val.value_.int_value_;
+   int date_value = val.get_int();
+    int year = date_value / 10000;
+    int month = (date_value % 10000) / 100;
+    int day = date_value % 100;
     
-    // 提取年、月、日并格式化输出
-    ss << std::setw(4) << std::setfill('0') << date_value / 10000  // 年份
-       << std::setw(2) << std::setfill('0') << (date_value % 10000) / 100  // 月份
-       << std::setw(2) << std::setfill('0') << date_value % 100;  // 日期
+    char buf[16];
+    snprintf(buf, sizeof(buf), "%04d-%02d-%02d", year, month, day);
+    result = buf;
     
-    result = ss.str();
-    return RC::SUCCESS;
+    return RC::SUCCESS;  // 必须添加返回语句
 }
